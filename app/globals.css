@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-linen text-charcoal font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-gallery border border-putty rounded-lg shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-md border border-putty bg-gallery px-3 py-2 text-sm outline-none focus:border-sage focus:ring-2 focus:ring-sage/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-sage;
+  }
+  .btn-primary {
+    @apply btn bg-peach text-charcoal hover:bg-[#dcb396];
+  }
+  .btn-ghost {
+    @apply btn border border-putty bg-gallery hover:bg-linen;
+  }
+  .btn-danger {
+    @apply btn border border-putty bg-gallery text-[#9a3b2e] hover:bg-linen;
+  }
+  .pill {
+    @apply inline-block rounded-full bg-sagetint px-2.5 py-0.5 text-xs text-sage;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.settle {
+  animation: settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settle, .animate-float, .animate-float-badge, .animate-pulse-subtle {
+    animation: none !important;
+  }
+}
